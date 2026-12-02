@@ -1,0 +1,136 @@
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background-color: #10243d;
+  color: #ffffff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #2563eb;
+  font-weight: bold;
+}
+
+.brand-info h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.brand-info span {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.status {
+  color: #86efac;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.welcome {
+  padding: 24px 32px;
+  background-color: #f8fafc;
+  color: #10243d;
+}
+
+.welcome h2 {
+  margin: 0 0 8px;
+}
+
+.welcome p {
+  margin: 0;
+  color: #64748b;
+}
+
+
+.user-info {
+  padding: 24px 32px;
+  background-color: #ffffff;
+  color: #10243d;
+
+  h2 {
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #64748b;
+    margin: 8px 0;
+  }
+}
+
+
+.balance {
+  padding: 24px 32px;
+  background-color: #ffffff;
+  color: #48fd6f;
+
+  p {
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: #ffffff;
+    cursor: pointer;
+  }
+}
+
+
+.access-enabled {
+  background-color: #198754;
+  color: white;
+  cursor: pointer;
+}
+
+.access-disabled {
+  background-color: #6c757d;
+  color: white;
+  cursor: not-allowed;
+}
+
+/**
+background-color: muda a cor de fundo.
+
+
+
+color: muda a cor do texto.
+
+
+
+padding: cria espaço interno.
+
+
+
+display: flex: organiza elementos lado a lado.
+
+
+
+justify-content: distribui os elementos horizontalmente.
+
+
+
+align-items: alinha os elementos verticalmente.*/
+
+
+/**
+Event Binding: executar ações por meio de eventos.
+Property Binding: controlar propriedades e aparência.
+*/

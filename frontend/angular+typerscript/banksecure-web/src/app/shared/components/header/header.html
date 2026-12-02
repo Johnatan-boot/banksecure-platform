@@ -1,0 +1,87 @@
+<header class="header">
+  <div class="brand">
+    <div class="brand-icon">BS</div>
+
+    <div class="brand-info">
+      <h1>{{ systemName }}</h1>
+      <span>Sistema bancário digital</span>
+    </div>
+  </div>
+
+  <span class="status">Sistema online</span>
+</header>
+
+<section class="welcome">
+  <h2>{{ welcomeMessage }}</h2>
+  <!---interpolação de dados.--->
+  <p>{{ description }}</p>
+</section>
+<section class="user-info">
+  <h2>Olá, {{ userName }}!</h2>
+
+  <p>Tipo de conta: {{ accountType }}</p>
+
+</section>
+<section class="balance">
+  <h2>Meu saldo</h2>
+
+ <p>
+  {{ showBalance ? ('R$ ' + (balance | number:'1.2-2')) : '••••••••' }}
+</p>
+
+  <button (click)="toggleBalance()">
+    {{ showBalance ? 'Esconder saldo' : 'Mostrar saldo' }}
+  </button>
+</section>
+
+<section class="login-status">
+  <!---<section class="login-status">
+
+  @if (isLoggedIn) {
+    <h2>Bem-vindo ao BankSecure!</h2>
+    <p>Você está conectado à sua conta.</p>
+  } @else {
+    <h2>Acesso não identificado</h2>
+    <p>Por favor, faça login para continuar.</p>
+  }
+
+</section>-->
+  @if (isLoggedIn) {
+    <h2>Bem-vindo ao BankSecure!</h2>
+    <p>Você está conectado à sua conta.</p>
+  } @else {
+    <h2>Acesso não identificado</h2>
+    <p>Por favor, faça login para continuar.</p>
+  }
+
+  <button (click)="toggleLogin()">
+    {{ isLoggedIn ? 'Desconectar' : 'Conectar' }}
+    <!--<button> cria um botão na tela.
+
+
+
+(click) identifica quando alguém clica.
+
+
+
+toggleLogin() executa o método que criamos no TypeScript.
+
+
+
+{{ }} apresenta um texto dinâmico.
+
+
+
+? : escolhe qual texto mostrar.-->
+  </button>
+
+ <button
+  [disabled]="!isLoggedIn"
+  [class.access-enabled]="isLoggedIn"
+  [class.access-disabled]="!isLoggedIn"
+>
+  Acessar minha conta
+</button>
+
+
+</section>
