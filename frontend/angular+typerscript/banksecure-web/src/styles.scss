@@ -1,1 +1,52 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --brand: #820ad1;
+  --brand-dark: #5c0a99;
+  --brand-soft: #f3e8fd;
+  --ink: #1d1229;
+  --muted: #6b6478;
+  --line: #e9e4f0;
+  --bg: #f5f3f8;
+  --surface: #fff;
+  --ok: #0f9d58;
+  --err: #d93025;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p { margin: 0; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid #b86bf0; outline-offset: 2px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .15s;
+  &:hover { background: var(--brand-dark); }
+  &.ghost { background: var(--brand-soft); color: var(--brand); &:hover { background: #e7d0fa; } }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

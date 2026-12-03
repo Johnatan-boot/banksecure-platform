@@ -1,0 +1,155 @@
+<section class="bill-payment">
+  <header class="page-header">
+    <div>
+      <h1>{{ pageTitle }}</h1>
+      <p>{{ pageDescription }}</p>
+    </div>
+  </header>
+
+  <div class="payment-card">
+    <div class="card-heading">
+      <div class="heading-icon">▤</div>
+
+      <div>
+        <h2>Pagamento de boleto</h2>
+        <p>Informe os dados do boleto que deseja pagar.</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="digitableLine">Linha digitável</label>
+
+      <input
+        id="digitableLine"
+        type="text"
+        inputmode="numeric"
+        maxlength="48"
+        placeholder="Digite ou cole a linha digitável"
+        [value]="digitableLine"
+        (input)="onLineChanged($event)"
+      />
+
+      <small> Digite os 47 ou 48 números que aparecem no boleto. </small>
+    </div>
+
+    <div class="security-info">
+      <span>🔒</span>
+      <p>
+        Seus dados são tratados com segurança. Você poderá conferir as informações antes de
+        confirmar.
+      </p>
+    </div>
+
+    <button type="button" [disabled]="!canConsult" (click)="consultBill()">Consultar boleto</button>
+  </div>
+
+  @if (bill) {
+    <div class="bill-details">
+      <div class="details-heading">
+        <div>
+          <h2>Conferência do boleto</h2>
+          <p>Confira os dados antes de continuar.</p>
+        </div>
+
+        <span class="status">Consultado</span>
+      </div>
+
+      <div class="detail-item">
+        <span>Beneficiário</span>
+        <strong>{{ bill.beneficiary }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Descrição</span>
+        <strong>{{ bill.description }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Vencimento</span>
+        <strong>{{ bill.dueDate | date: 'dd/MM/yyyy' }}</strong>
+      </div>
+
+      <div class="detail-item amount">
+        <span>Valor do boleto</span>
+
+        @if (!editingBillAmount) {
+          <div class="amount-display">
+            <strong>{{ bill.amount | currency: 'BRL' }}</strong>
+
+            <button
+              type="button"
+              class="edit-value-button"
+              title="Editar valor"
+              aria-label="Editar valor do boleto"
+              (click)="editBillAmount()"
+            >
+              ✎
+            </button>
+          </div>
+        } @else {
+          <div class="amount-editor">
+            <input
+              type="number"
+              min="0.01"
+              step="0.01"
+              [value]="editableBillAmount"
+              (input)="onEditableAmountChanged($event)"
+            />
+
+            <button type="button" class="save-value-button" (click)="saveBillAmount()">✓</button>
+
+            <button type="button" class="cancel-value-button" (click)="cancelBillAmountEdit()">
+              ✕
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="simulation-warning">
+        Esta é uma consulta simulada. Os dados não foram obtidos de uma instituição financeira.
+      </div>
+
+      <div class="details-actions">
+        <button type="button" class="secondary-button" (click)="cancelConsultation()">
+          Voltar
+        </button>
+        @if (paymentError) {
+          <div class="payment-error">
+            {{ paymentError }}
+          </div>
+        }
+
+        <button type="button" (click)="confirmPayment()">Confirmar pagamento</button>
+      </div>
+    </div>
+  }
+
+  @if (receipt) {
+    <div class="bill-details receipt">
+      <div class="receipt-success">
+        <span>✓</span>
+        <h2>Pagamento realizado!</h2>
+        <p>Comprovante de pagamento simulado.</p>
+      </div>
+
+      <div class="detail-item">
+        <span>Beneficiário</span>
+        <strong>{{ receipt.beneficiary }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Valor pago</span>
+        <strong>{{ receipt.amount | currency: 'BRL' }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Data do pagamento</span>
+        <strong>{{ receipt.date | date: 'dd/MM/yyyy HH:mm' }}</strong>
+      </div>
+
+      <div class="simulation-warning">
+        Este comprovante é demonstrativo e não representa uma transação financeira real.
+      </div>
+    </div>
+  }
+</section>

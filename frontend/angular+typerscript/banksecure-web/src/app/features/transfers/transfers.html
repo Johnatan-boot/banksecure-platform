@@ -1,78 +1,44 @@
-<section class="transfer-container">
-  <header class="transfer-header">
-    <div>
-      <h1>Nova transferência</h1>
-      <p>Transfira valores entre contas BankSecure.</p>
-    </div>
-
-    <span class="environment">Ambiente de testes</span>
+<section class="page">
+  <header class="head">
+    <h1>Transferir</h1>
+    <p>Envie dinheiro para outra conta BankSecure.</p>
   </header>
 
-  <div class="transfer-card">
-    <div class="available-balance">
-      <span>Saldo disponível:</span>
-
-      @if (showBalance) {
-        <strong>R$ {{ availableBalance }}</strong>
-      } @else {
-        <strong>••••••••</strong>
-      }
+  <div class="card">
+    <div class="balance-row">
+      <span>Saldo disponível</span>
+      <strong>@if (showBalance()) { {{ availableBalance() | currency: 'BRL' }} } @else { R$ •••••• }</strong>
     </div>
-    <form>
-      <div class="form-group">
+
+    <form (ngSubmit)="transfer()">
+      <div class="field">
         <label for="account">Conta de destino</label>
-        <input
-          type="text"
-          id="account"
-          name="account"
-          [(ngModel)]="account"
-          placeholder="Ex: 123456"
-        />
+        <input id="account" name="account" type="text" inputmode="numeric" [(ngModel)]="account" placeholder="Ex.: 123456" autocomplete="off" />
       </div>
 
-      <div class="form-group">
-        <label for="amount">Valor da transferência</label>
-        <input
-          type="number"
-          id="amount"
-          name="amount"
-          [(ngModel)]="amount"
-          placeholder="Ex: 250.00"
-        />
+      <div class="field">
+        <label for="amount">Valor</label>
+        <input id="amount" name="amount" type="number" min="0" step="0.01" [(ngModel)]="amount" placeholder="0,00" />
       </div>
 
-      <button type="button" (click)="transfer()">Realizar transferência</button>
-
-      @if (message) {
-        <div
-          class="feedback-message"
-          [class.feedback-error]="messageType === 'error'"
-          [class.feedback-success]="messageType === 'success'"
-        >
-          {{ message }}
-        </div>
-      }
+      <button class="btn full" type="submit">Continuar</button>
     </form>
 
+    @if (message) {
+      <div class="feedback" role="status" [class.error]="messageType === 'error'" [class.success]="messageType === 'success'">
+        {{ message }}
+      </div>
+    }
+
     @if (confirmTransfer) {
-      <section class="confirmation-card">
-        <h2>Confirmar transferência</h2>
-
-        <p>Confira os dados antes de continuar.</p>
-
-        <div class="confirmation-info">
-          <span>Conta de destino:</span>
-          <strong>{{ account }}</strong>
+      <section class="confirm">
+        <h2>Confirme os dados</h2>
+        <div class="row"><span>Conta de destino</span><strong>{{ account }}</strong></div>
+        <div class="row"><span>Valor</span><strong>{{ amount | currency: 'BRL' }}</strong></div>
+        <div class="actions">
+          <button class="btn ghost" type="button" (click)="cancelTransfer()">Cancelar</button>
+          <button class="btn" type="button" (click)="confirmTransferAction()">Confirmar transferência</button>
         </div>
-
-        <div class="confirmation-info">
-          <span>Valor da transferência:</span>
-          <strong>R$ {{ amount }}</strong>
-        </div>
-
-        <button type="button" (click)="confirmTransferAction()">Confirmar transferência</button>
-
-        <button type="button" (click)="cancelTransfer()">Cancelar</button>
       </section>
     }
   </div>

@@ -1,14 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared';
-import { Transfers } from './features';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HeaderComponent, Transfers],
+  imports: [RouterOutlet, HeaderComponent],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
-export class App {
-  protected readonly title = signal('banksecure-web');
-}
+export class App {}

@@ -1,0 +1,93 @@
+<section class="page">
+  <header class="head">
+    <h1>Depositar</h1>
+    <p>Adicione dinheiro à sua conta BankSecure.</p>
+  </header>
+
+  <div class="card">
+    @switch (step()) {
+      @case ('form') {
+        <form [formGroup]="form" (ngSubmit)="review()" novalidate>
+          <div class="field">
+            <label for="amount">Valor do depósito</label>
+            <input
+              id="amount"
+              type="number"
+              inputmode="decimal"
+              step="0.01"
+              formControlName="amount"
+              placeholder="0,00"
+              [attr.aria-invalid]="amount.invalid && amount.touched"
+              aria-describedby="amount-error"
+            />
+            <div class="chips">
+              @for (v of quickAmounts; track v) {
+                <button type="button" class="chip" (click)="setQuickAmount(v)">
+                  {{ v | currency: 'BRL' : 'symbol' : '1.0-0' }}
+                </button>
+              }
+            </div>
+            <small id="amount-error" class="error" role="alert">{{ errorMessage }}</small>
+          </div>
+
+          <fieldset class="field">
+            <legend>Como você quer depositar?</legend>
+            @for (m of methods; track m.id) {
+              <label class="method">
+                <input type="radio" formControlName="method" [value]="m.id" />
+                <span>
+                  <strong>{{ m.label }}</strong>
+                  <small>{{ m.hint }}</small>
+                </span>
+              </label>
+            }
+          </fieldset>
+
+          @if (balanceAfter() !== null) {
+            <p class="preview">
+              Saldo após o depósito: <strong>{{ balanceAfter() | currency: 'BRL' }}</strong>
+            </p>
+          }
+
+          <button class="btn full" type="submit">Continuar</button>
+        </form>
+      }
+
+      @case ('confirm') {
+        <section>
+          <h2>Confirme os dados</h2>
+          <div class="row">
+            <span>Valor</span>
+            <strong>{{ amount.value | currency: 'BRL' }}</strong>
+          </div>
+          <div class="row">
+            <span>Forma de depósito</span>
+            <strong>{{ methodLabel() }}</strong>
+          </div>
+          <div class="row">
+            <span>Saldo após o depósito</span>
+            <strong>{{ balanceAfter() | currency: 'BRL' }}</strong>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" type="button" (click)="back()">Voltar</button>
+            <button class="btn" type="button" (click)="confirm()">Confirmar depósito</button>
+          </div>
+        </section>
+      }
+
+      @case ('done') {
+        <section class="done" role="status">
+          <span class="check" aria-hidden="true">✓</span>
+          <h2>Depósito realizado</h2>
+          <p>
+            {{ lastDeposit()?.amount | currency: 'BRL' }} foram adicionados ao seu saldo.
+          </p>
+          <div class="actions">
+            <button class="btn ghost" type="button" (click)="newDeposit()">Novo depósito</button>
+            <a class="btn" routerLink="/">Voltar ao início</a>
+          </div>
+        </section>
+      }
+    }
+  </div>
+</section>
