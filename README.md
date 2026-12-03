@@ -1,3 +1,19 @@
+<img width="711" height="376" alt="Captura de tela 2026-12-03 165253" src="https://github.com/user-attachments/assets/800866e7-146f-4e61-b0e5-47393c00c9b1" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165241" src="https://github.com/user-attachments/assets/77eae7b4-4712-4587-aee0-3ba268aa10c3" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165232" src="https://github.com/user-attachments/assets/778be285-f4e9-439e-bece-8500ac73ae34" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165224" src="https://github.com/user-attachments/assets/cbee2c3e-815a-4cc8-b775-a8b235bd9fea" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165215" src="https://github.com/user-attachments/assets/012c54b8-5fac-4ca1-ac9a-bb3ece04593a" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165209" src="https://github.com/user-attachments/assets/689236bd-56eb-4412-8aca-601862d5bfa2" />
+<img width="705" height="355" alt="Captura de tela 2026-12-03 165155" src="https://github.com/user-attachments/assets/40e832b0-e800-43d5-b063-df5f85643644" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165124" src="https://github.com/user-attachments/assets/a55afecf-ca2d-478d-9335-82f320ad77bc" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165116" src="https://github.com/user-attachments/assets/65db6d09-5ce5-457f-a2a2-d7a6b1f2eaf0" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165108" src="https://github.com/user-attachments/assets/4498fa4e-31a5-418c-a8cc-342cc8d8231f" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165056" src="https://github.com/user-attachments/assets/37682908-fc44-4706-8caa-6744442c87c0" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 165026" src="https://github.com/user-attachments/assets/e35fdda1-8e7c-4062-a32f-704cf64f40dd" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 164953" src="https://github.com/user-attachments/assets/e55b617f-7dff-4247-ad0f-99dad4916a7e" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 164946" src="https://github.com/user-attachments/assets/9367f1fb-4d14-49c3-9d7d-47c3bc9dd1a0" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 164937" src="https://github.com/user-attachments/assets/996e31ea-ac73-4be6-82ee-704fd0deb52a" />
+<img width="1366" height="768" alt="Captura de tela 2026-12-03 164906" src="https://github.com/user-attachments/assets/b17cbd97-f44b-4a10-8c27-ddc74e87f356" />
 # BankSecure Platform
 
 **Cloud Security · Backend Engineering · DevSecOps · Platform Engineering · SRE**
